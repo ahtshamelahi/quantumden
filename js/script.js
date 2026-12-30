@@ -1,45 +1,90 @@
-document.querySelectorAll('[data-av]').forEach(i => i.addEventListener('change', () => { const f = i.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { const l = i.parentNode; l.querySelector('img')?.remove(); const m = document.createElement('img'); m.src = r.result; m.alt = ''; l.prepend(m) }; r.readAsDataURL(f) }));
-const mn = document.getElementById('menu'); document.getElementById('bg').onclick = () => mn.classList.toggle('open'); mn.onclick = () => mn.classList.remove('open');
-if (window.gsap) {
-    gsap.from('.hx', { opacity: 0, y: 26, duration: .8, stagger: .12, ease: 'power3.out' });
-    document.querySelectorAll('[data-n]').forEach(el => { const o = { v: 0 }, n = +el.dataset.n; gsap.to(o, { v: n, duration: 1.6, delay: .6, ease: 'power2.out', onUpdate: () => el.textContent = Math.round(o.v) }) })
-}
-else document.querySelectorAll('[data-n]').forEach(el => el.textContent = el.dataset.n);
+// Add your real registration numbers here. They appear on the site only when filled in.
+const REGISTRATION = { 'SECP incorporation no.': '', 'PSEB registration no.': '' };
 
-document.documentElement.classList.add('js');
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-const pg = $('#pg'), up = $('#up'), hd = $('header');
-addEventListener('scroll', () => { const d = document.documentElement; pg.style.width = (scrollY / Math.max(1, d.scrollHeight - innerHeight) * 100) + '%'; hd.classList.toggle('sc', scrollY > 10); up.classList.toggle('show', scrollY > 600) }, { passive: true });
-up.onclick = () => scrollTo({ top: 0, behavior: 'smooth' });
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }), { threshold: .12 });
-$$('.rv').forEach(e => io.observe(e));
-const lk = $$('#menu a'); const so = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) lk.forEach(a => a.classList.toggle('act', a.getAttribute('href') === '#' + e.target.id)) }), { rootMargin: '-45% 0px -50% 0px' }); $$('main section[id]').forEach(s => so.observe(s));
-const W = ['Healthcare', 'Education', 'Agriculture', 'eCommerce']; let wi = 0; const rt = $('#rot');
-setInterval(() => { rt.style.opacity = 0; setTimeout(() => { wi = (wi + 1) % W.length; rt.textContent = W[wi]; rt.style.opacity = 1 }, 300) }, 2600);
-$$('.tilt').forEach(c => { c.addEventListener('mousemove', e => { const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; c.style.transform = `perspective(700px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg) translateY(-4px)` }); c.addEventListener('mouseleave', () => c.style.transform = '') });
-const ST = [['Consult', 'We listen to your idea, your users and your goals, then agree what success looks like.'], ['Plan', 'We map features, design the screens and give you a clear timeline and cost.'], ['Build', 'Our engineers build in short cycles and show you working progress along the way.'], ['Launch and support', 'We test, launch and stay with you after release with updates and support.']];
-const sp = $('#stp'); const show = i => { $$('.st').forEach((b, k) => b.classList.toggle('on', k === i)); sp.innerHTML = '<h3>' + ST[i][0] + '</h3><p>' + ST[i][1] + '</p>' }; show(0);
-$$('.st').forEach((b, i) => b.onclick = () => show(i));
-const tt = $('#toast'); const note = m => { tt.textContent = m; tt.classList.add('show'); setTimeout(() => tt.classList.remove('show'), 2200) };
-$$('[data-c]').forEach(b => b.onclick = () => { (navigator.clipboard ? navigator.clipboard.writeText(b.dataset.c) : Promise.reject()).then(() => note('Copied: ' + b.dataset.c), () => note('Select and copy: ' + b.dataset.c)) });
 
-(function () {
-    const cv = document.getElementById('cv'); if (!cv) return; const x = cv.getContext('2d'), box = cv.parentNode, m = { x: -999, y: -999 }; let w, h, P = [];
-    const rs = () => { const r = box.getBoundingClientRect(), d = devicePixelRatio || 1; w = r.width; h = r.height; cv.width = w * d; cv.height = h * d; x.setTransform(d, 0, 0, d, 0, 0); P = Array.from({ length: Math.round(w * h / 6500) }, () => ({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - .5) * .45, vy: (Math.random() - .5) * .45, r: 1.6 + Math.random() * 2, c: Math.random() < .35 ? '#1d2b64' : '#d9a21b' })) };
-    rs(); addEventListener('resize', rs);
-    box.addEventListener('mousemove', e => { const r = box.getBoundingClientRect(); m.x = e.clientX - r.left; m.y = e.clientY - r.top }); box.addEventListener('mouseleave', () => m.x = -999);
-    const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
-    const line = (a, b, c) => { x.strokeStyle = c; x.beginPath(); x.moveTo(a.x, a.y); x.lineTo(b.x, b.y); x.stroke() };
-    function f() {
-        x.clearRect(0, 0, w, h);
-        for (const p of P) { p.x += p.vx; p.y += p.vy; if (p.x < 0 || p.x > w) p.vx *= -1; if (p.y < 0 || p.y > h) p.vy *= -1; const dx = p.x - m.x, dy = p.y - m.y, d = Math.hypot(dx, dy) || 1; if (d < 110) { p.x += dx / d * 1.3; p.y += dy / d * 1.3 } }
-        for (let i = 0; i < P.length; i++) {
-            const a = P[i]; for (let k = i + 1; k < P.length; k++) { const b = P[k], d = Math.hypot(a.x - b.x, a.y - b.y); if (d < 95) line(a, b, 'rgba(168,124,7,' + (.25 * (1 - d / 95)) + ')') }
-            const dm = Math.hypot(a.x - m.x, a.y - m.y); if (dm < 150) line(a, m, 'rgba(29,43,100,' + (.45 * (1 - dm / 150)) + ')');
-            x.fillStyle = a.c; x.beginPath(); x.arc(a.x, a.y, a.r, 0, 7); x.fill()
-        }
-        if (!still) requestAnimationFrame(f)
+const reg = $('#reg');
+Object.entries(REGISTRATION).filter(([, v]) => v).forEach(([k, v]) => {
+    const s = document.createElement('span'); s.textContent = k + ': ' + v; reg.append(s); reg.hidden = false;
+});
+
+const tech = ['React', 'Node.js', 'Python', 'Flutter', 'Laravel', 'Firebase', 'AWS', 'PostgreSQL', 'Figma', 'Docker'];
+$('#mt').innerHTML = [...tech, ...tech].map(t => `<span>${t}</span>`).join('');
+
+const menu = $('#menu'), burger = $('#bg');
+const setMenu = o => { menu.classList.toggle('open', o); burger.setAttribute('aria-expanded', o); };
+burger.onclick = () => setMenu(!menu.classList.contains('open'));
+menu.onclick = () => setMenu(false);
+
+addEventListener('scroll', () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    $('#pg').style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+}, { passive: true });
+
+if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }));
+    $$('h2, .ledger li, .steps li, .three div, blockquote, form').forEach(e => { e.classList.add('rv'); io.observe(e); });
+    const spy = new IntersectionObserver(es => es.forEach(e => {
+        if (e.isIntersecting) $$('#menu a').forEach(a => a.classList.toggle('act', a.hash === '#' + e.target.id));
+    }), { rootMargin: '-45% 0px -50% 0px' });
+    $$('section[id]').forEach(s => spy.observe(s));
+}
+
+$('#f').addEventListener('submit', e => {
+    e.preventDefault();
+    const d = new FormData(e.target);
+    const text = `Name: ${d.get('name')}\nContact: ${d.get('contact')}\nService: ${d.get('service')}\n\n${d.get('msg')}`;
+    if (e.submitter && e.submitter.value === 'mail') {
+        location.href = 'mailto:ahtshamelahi6660@gmail.com?subject=Consultation request&body=' + encodeURIComponent(text);
+        $('#ok').textContent = 'Your email app should open. Press send there to reach us.';
+    } else {
+        window.open('https://wa.me/923350846196?text=' + encodeURIComponent(text), '_blank', 'noopener');
+        $('#ok').textContent = 'WhatsApp should open. Press send there to reach us.';
     }
-    f()
+});
+
+(() => {
+    const c = $('#cv'), x = c.getContext('2d');
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let w, h, P = [], visible = true;
+    const m = { x: -999, y: -999 };
+    c.parentNode.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); m.x = e.clientX - r.left; m.y = e.clientY - r.top; });
+    c.parentNode.addEventListener('pointerleave', () => { m.x = m.y = -999; });
+    const size = () => {
+        w = c.clientWidth; h = c.clientHeight; c.width = w; c.height = h;
+        P = Array.from({ length: Math.min(70, Math.round(w * h / 14000)) }, () =>
+            ({ x: Math.random() * w, y: Math.random() * h, a: (Math.random() - .5) * .35, b: (Math.random() - .5) * .35 }));
+    };
+    const draw = () => {
+        if (visible) {
+            x.clearRect(0, 0, w, h);
+            P.forEach((p, i) => {
+                p.x += p.a; p.y += p.b;
+                const md = Math.hypot(p.x - m.x, p.y - m.y);
+                if (md && md < 110) { p.x += (p.x - m.x) / md; p.y += (p.y - m.y) / md; }
+                if (p.x < 0 || p.x > w) p.a *= -1;
+                if (p.y < 0 || p.y > h) p.b *= -1;
+                x.fillStyle = '#e0a91f'; x.beginPath(); x.arc(p.x, p.y, 2.2, 0, 7); x.fill();
+                P.slice(i + 1).forEach(q => {
+                    const d = Math.hypot(p.x - q.x, p.y - q.y);
+                    if (d < 110) { x.strokeStyle = `rgba(29,43,100,${.2 * (1 - d / 110)})`; x.beginPath(); x.moveTo(p.x, p.y); x.lineTo(q.x, q.y); x.stroke(); }
+                });
+            });
+        }
+        if (!still) requestAnimationFrame(draw);
+    };
+    let last = innerWidth;
+    addEventListener('resize', () => { if (innerWidth !== last) { last = innerWidth; size(); if (still) draw(); } });
+    if ('IntersectionObserver' in window) new IntersectionObserver(e => visible = e[0].isIntersecting).observe(c);
+    size(); draw();
 })();
-const S = ['Planning', 'Designing', 'Building', 'Testing', 'Deploying']; let si = 0; const stt = document.getElementById('stt'); if (stt) setInterval(() => { si = (si + 1) % S.length; stt.textContent = S[si] }, 1800);
+
+const words = ['Healthcare', 'Education', 'Agriculture', 'eCommerce'], stages = ['Planning', 'Designing', 'Building', 'Testing', 'Deploying'];
+let wi = 0, si = 0;
+setInterval(() => {
+    const r = $('#rot'); r.style.opacity = 0;
+    setTimeout(() => { r.textContent = words[wi = (wi + 1) % words.length]; r.style.opacity = 1; }, 300);
+}, 2600);
+setInterval(() => { $('#stt').textContent = stages[si = (si + 1) % stages.length]; }, 1800);
